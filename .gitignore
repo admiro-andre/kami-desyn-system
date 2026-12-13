@@ -1,0 +1,23 @@
+# Dependências (em qualquer pasta: api/, futuro front-end Angular, etc.)
+node_modules/
+
+# Resultado de compilação e cache
+dist/
+build/
+coverage/
+.angular/
+*.tsbuildinfo
+
+# Segredos: nunca versionar. O exemplo (.env.example) pode ir.
+.env
+.env.*
+!.env.example
+
+# Registos e ficheiros do sistema
+*.log
+npm-debug.log*
+.DS_Store
+
+# Repositórios próprios
+api/
+front-end/

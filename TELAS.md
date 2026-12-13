@@ -6,7 +6,7 @@ Protótipo: `kami-app.html#/<rota>`. Vista geral: `kami-telas.html`. Cada tela d
 ## Como pedir uma tela ao Claude (Angular)
 > Implementa **CLI-03** em Angular usando `kami-theme.css` (tokens `--evo-*`) e os componentes de `kami-components.css`. Segue o protótipo em `kami-app.html#/c/cart`.
 
-Convenções: componentes *standalone*, uma pasta por tela em `src/app/features/<pasta>`, rotas com `loadComponent`, estado de pedido/carrinho num serviço com signals. Cores, raios e tipografia só por `var(--evo-*)` e `var(--kami-*)`.
+Convenções: componentes *standalone*, uma pasta por tela em `src/app/pages/<pasta>`, rotas por área em `src/app/routes/`, molduras em `src/app/layouts/`, componentes partilhados em `src/app/components/`, serviços em `src/app/services/`, estado de pedido/carrinho num serviço com signals. Cores, raios e tipografia só por `var(--evo-*)` e `var(--kami-*)`.
 
 ## Índice
 | ID | Tela | Rota do protótipo | Rota Angular | Componente | Pasta |

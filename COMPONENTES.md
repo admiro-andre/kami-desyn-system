@@ -81,3 +81,22 @@ Estados (README 12.2): `A_ESPERA` → `EM_PREPARACAO` → `PRONTO` → `ENTREGUE
 ## Back-office
 
 Componentes já desenhados nas secções *Back-office* do mesmo ficheiro: shell de 3 zonas (`.bo-shell`, `.bo-rail`, `.bo-sidebar`, `.bo-header`, `.bo-content`), Modo Pedido (`.bo-shell.bo-focus`), navegação (`.rail-item`, `.bo-nav`), botões (`.btn` `.btn-p` / `-s` / `-ghost` / `-d` / `-sm` / `-lg`), campos, `.toggle`, `.check`, `.tabs`, talões de pedido (`.ticket` e estados), `.badge`, `.tbl`, `.mesa`, `.alert`, `.modal`. Esta lista será detalhada quando o back-office for revisto.
+
+### Telas completas de desktop (BO-01, BO-11, BO-02, BO-04)
+
+Moldura: `.desk-row` > `.desk-stage` (1280 px) com o indicador `.phone-label` + `.phone-step` por cima e uma `.bo-shell` de 1280×800 por baixo. Sem notas explicativas por cima da tela.
+
+| Componente | Classes | Onde | Regra |
+|---|---|---|---|
+| Quadro de 4 estados | `.kanban.k4` `.k-col` `.k-col.is-end` | BO-01, BO-11 | Uma coluna por estado do pedido (À espera, Em preparação, Pronto, Entregue). O talão só avança uma coluna de cada vez. No talão o selo usa "Prep." para caber. |
+| Modal sobre a shell | `.scrim.desk-scrim` `.modal` `.modal-sound` | BO-11 | O `.desk-scrim` cobre a `.bo-shell` (que é `position:relative`). O aviso sonoro repete até alguém tratar o pedido. |
+| Caminho da página | `.bo-crumb` | BO-02 | Voltar, lista de origem e pedido actual com o selo de estado. |
+| Duas colunas | `.bo-split` `.bo-stack` | BO-02, BO-04 | Conteúdo principal à esquerda e painel lateral (340 px) à direita. |
+| Cartão de secção | `.bo-card` `.bo-lines` `.bo-sum` `.bo-kv` | BO-02, BO-04 | Produtos com quantidade, nome, observação a laranja e preço; totais; pares rótulo/valor para cliente e entrega. |
+| Estimativa | `.bo-est` | BO-02 | Bloco amarelo (`--sun`) com o tempo e a hora prevista. A equipa pode alterar o tempo. |
+| Grelha de mesas | `.mesa-grid` `.mesa.act` / `.act-prep` / `.act-ready` / `.free` / `.sel` | BO-04 | Borda esquerda: amarelo = à espera, laranja = em preparação, verde = pronto. A mesa seleccionada leva anel `--on-surface`. |
+| Painel da mesa | `.mesa-side` `.mini-order.is-link` `.mini-foot` `.mini-go` `.mini-bulk` | BO-04, BO-04b | Cada pedido do atendimento mostra um só botão, com a próxima transição: À espera → **Aceitar** (`.btn-ok`, abre o modal do BO-11 para pedir o tempo estimado), Em preparação → **Marcar pronto** (`.btn-p`), Pronto → **Marcar entregue** (`.btn-s`), Entregue → sem botão e esbatido. Clicar na linha (seta `.mini-go`) abre o detalhe do pedido (BO-02). `.mini-bulk` ("Marcar N prontos como entregues") só aparece quando há 2 ou mais pedidos prontos. O código curto da mesa vai no subtítulo. O alerta antes de "Encerrar atendimento" avisa dos pedidos por entregar e diz que se reverte no Histórico. Não há "Desfazer" nem bloqueio: reverter fica para o módulo Histórico, que lista as mudanças de estado de cada mesa (por desenhar). |
+
+Token novo: `--on-danger` (`#ffffff`), texto sobre `--danger`. Já era usado por `.btn-d` mas não estava definido.
+
+Botão de aceitar: `.btn-ok` (verde `--success`, texto `--on-primary`). Usa-se só para aceitar pedidos ("Aceitar", "Aceitar pedido"). O laranja de marca (`.btn-p`) fica para as restantes acções principais, e o vermelho (`.btn-d`) para recusar, remover e encerrar.
